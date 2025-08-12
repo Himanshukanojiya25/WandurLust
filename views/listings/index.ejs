@@ -1,0 +1,34 @@
+<% layout("layouts/boilerplate") %>
+
+<body>
+  <div class="container mt-4">
+    <h3>All Listings</h3>
+
+    <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1 g-4">
+      <% for (let listing of allListings) { 
+           const imageUrl = listing.image?.url || listing.image || "https://via.placeholder.com/300x200";
+           const id = listing._id;
+           if (!id) continue;  // Skip if _id is missing
+      %>
+        <div class="col">
+          <a href="/listings/<%= id %>" class="text-decoration-none text-dark">
+            <div class="card h-100">
+              <img 
+                src="<%= imageUrl %>" 
+                class="card-img-top" 
+                alt="listing image" 
+                style="height: 20rem; object-fit: cover;"
+              >
+              <div class="card-body">
+                <h5 class="card-title"><%= listing.title %></h5>
+                <p class="card-text">
+                  &#8377; <%= Number(listing.price).toLocaleString("en-IN") %> / night
+                </p>
+              </div>
+            </div>
+          </a>
+        </div>
+      <% } %>
+    </div>
+  </div>
+</body>
